@@ -1,0 +1,9 @@
+binds {
+    Alt+space hotkey-overlay-title="Default Launcher: Toggle" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    CTRL+ALT+DELETE cooldown-ms=500 { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
+    Ctrl+space hotkey-overlay-title="Default Launcher: Toggle" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
+    Mod+Comma cooldown-ms=300 hotkey-overlay-title="Settings: Toggle" { spawn "dms" "ipc" "call" "settings" "toggle"; }
+    Mod+V hotkey-overlay-title="Clipboard: Toggle" { spawn "dms" "ipc" "call" "clipboard" "toggle"; }
+    XF86AudioMute hotkey-overlay-title="Microphone Mute Toggle" { spawn "dms" "ipc" "call" "mic" "mute"; }
+    Ctrl+Print hotkey-overlay-title="flameshot capture" { spawn "flameshot" "gui"; }
+}

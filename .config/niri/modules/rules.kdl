@@ -1,0 +1,188 @@
+// ===== RULES CONFIGURATION =====
+
+workspace "web"
+workspace "code"
+workspace "chat"
+//workspace "notes"
+workspace "tools"
+
+// --- Global defaults ---
+window-rule {
+    default-column-width { proportion 0.5; }
+    geometry-corner-radius 0
+    clip-to-geometry true
+
+    shadow {
+        on
+        color "#00000050"
+        softness 25
+        offset x=3 y=3
+        spread 0
+    }
+}
+
+// --- Workspace Routing ---
+window-rule {
+    match app-id="zen"
+    match app-id="app.zen_browser.zen"
+    match app-id="firefox"
+    match app-id="helium"
+    open-on-workspace "web"
+    default-column-width { proportion 1.0; }
+    open-focused true
+}
+
+window-rule {
+    match app-id="codium"
+    match app-id="dev.zed.Zed"
+    open-on-workspace "code"
+    default-column-width { proportion 1.0; }
+}
+
+window-rule {
+    match app-id="vesktop"
+    match app-id="discord"
+    open-on-workspace "chat"
+    open-focused false
+}
+
+window-rule {
+    match app-id="org.telegram.desktop"
+    open-on-workspace "chat"
+    default-column-width { proportion 0.6667; }
+}
+
+window-rule {
+    match app-id="md.obsidian.Obsidian"
+    open-on-workspace "notes"
+    default-column-width { proportion 0.75; }
+    open-focused false
+}
+
+window-rule {
+    match app-id="AmneziaVPN"
+    match app-id="Happ"
+    match app-id="koala-clash"
+    open-on-workspace "tools"
+    default-column-width { proportion 0.7; }
+    open-focused false
+}
+
+window-rule {
+    match app-id="org.localsend.localsend_app"
+    open-on-workspace "tools"
+    default-column-width { proportion 0.3; }
+    open-focused false
+}
+
+// --- Floating & Popups ---
+window-rule {
+    match app-id="app.zen_browser.zen" title=r#"^Extension.*"#
+    match title=r#"^Picture-in-Picture$"#
+    default-column-width { proportion 0.25; }
+    default-window-height { proportion 0.25; }
+    open-floating true
+}
+
+window-rule {
+    match app-id="app.zen_browser.zen" title="Extension: (Bitwarden Password Manager) - Bitwarden — Zen Browser"
+    default-column-width { proportion 0.25; }
+    default-window-height { proportion 0.6; }
+    default-floating-position x=16 y=16 relative-to="top-right"
+    open-floating true
+}
+
+window-rule {
+    match app-id="com.github.hluk.copyq"
+    open-floating true
+    default-column-width { proportion 0.23; }
+    default-window-height { proportion 0.62; }
+    open-on-output "focused"
+}
+
+window-rule {
+    match app-id="xdg-desktop-portal-gtk"
+    open-floating true
+    open-focused true
+    default-column-width { proportion 0.5; }
+    default-window-height { proportion 0.7; }
+    open-on-output "focused"
+}
+
+window-rule {
+    match app-id="it.mijorus.smile"
+    open-floating true
+    default-column-width { proportion 0.3; }
+}
+
+window-rule {
+    match title="Discover Overlay"
+    open-floating true
+    default-floating-position x=20 y=20 relative-to="top-left"
+}
+
+window-rule {
+    match app-id="pavucontrol"
+    open-floating true
+}
+
+window-rule {
+    match title=r#"(?i)^Preferences$"#
+    open-floating true
+}
+
+window-rule {
+    match app-id="dev.edfloreshz.Calculator"
+    open-floating true
+    default-column-width { proportion 0.2; }
+    default-window-height { proportion 0.4; }
+    default-floating-position x=0 y=0 relative-to="bottom-right"
+}
+
+window-rule {
+    match app-id="flameshot" title="flameshot-pin"
+    open-floating true
+}
+
+window-rule {
+    match app-id="dev.duxlabs.files"
+    default-column-width { proportion 0.66667; }
+}
+
+window-rule {
+    match app-id="dev.duxlabs.files" title=r#"^(Откры|Сохран|Выгруз|Загруз|Выбор|Выбра|Выбер|Создан|Переимен|Экспорт|Импорт|Копиров|Перемещ|Open|Save|Select|Upload|Export|Import)"#
+    open-floating true
+    default-column-width { proportion 0.6; }
+    default-window-height { proportion 0.7; }
+}
+
+
+// --- Gaming & Media Performance ---
+window-rule {
+    match app-id="^steam_app_"
+    match app-id="^hl_linux$"
+    variable-refresh-rate true
+    geometry-corner-radius 0
+    open-fullscreen true
+}
+
+window-rule {
+    match app-id="^mpv$"
+    variable-refresh-rate true
+    geometry-corner-radius 0
+}
+
+// --- Special States & Indicators ---
+window-rule {
+    match is-window-cast-target=true
+    focus-ring { active-color "#f38ba8"; inactive-color "#7d0d2d"; }
+    border { inactive-color "#7d0d2d"; }
+    shadow { color "#7d0d2d70"; }
+    tab-indicator { active-color "#f38ba8"; inactive-color "#7d0d2d"; }
+}
+
+// --- Layer Rules ---
+layer-rule {
+    match namespace="^notifications$"
+    block-out-from "screencast"
+}

@@ -1,0 +1,13 @@
+// ===== DUX SHELL PROFILE =====
+
+spawn-at-startup "dms" "run"
+spawn-at-startup "zen"
+spawn-at-startup "niri" "msg" "action" "focus-workspace" "1"
+spawn-at-startup "foot" "--server"
+spawn-sh-at-startup "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/bitwarden-extension.py\""
+spawn-sh-at-startup "mkdir -p \"$(xdg-user-dir DOWNLOAD)/Telegram\"" // Telegram downloads folder
+
+environment {
+QT_WAYLAND_DISABLE_WINDOWDECORATION "0"
+GTK_THEME "adw-gtk3-dark"
+}

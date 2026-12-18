@@ -1,0 +1,47 @@
+// ===== NOCTALIA PROFILE =====
+
+layer-rule {
+    match namespace="^noctalia-wallpaper*"
+    place-within-backdrop true
+}
+
+environment {
+    ELECTRON_OZONE_PLATFORM_HINT "auto"
+    QT_WAYLAND_DISABLE_WINDOWDECORATION "0"
+    XDG_SESSION_TYPE "wayland"
+    XDG_CURRENT_DESKTOP "niri"
+    QT_QPA_PLATFORM "wayland"
+
+    GTK_THEME "adw-gtk3-dark"
+    QT_QPA_PLATFORMTHEME "qt6ct"
+    PAM_KWALLET5_LOGIN ""
+}
+
+window-rule {
+    geometry-corner-radius 16
+}
+
+binds {
+    MOD+Comma             hotkey-overlay-title="Open Settings: noctalia" { spawn "noctalia" "msg" "settings-toggle"; }
+    ALT+SPACE             hotkey-overlay-title="Open Noctalia Launcher" { spawn-sh "noctalia msg panel-toggle launcher"; }
+    XF86AudioMute         allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn "noctalia" "msg" "mic-mute"; }
+    CTRL+ALT+DELETE       { spawn "noctalia" "msg" "panel-toggle" "session"; }
+    MOD+ALT+L             hotkey-overlay-title="Lock Screen: noctalia lock" { spawn "noctalia" "msg" "session" "lock"; }
+
+    MOD+V                 { spawn "copyq" "toggle"; }
+}
+
+// KDE isolation for this session only.
+spawn-sh-at-startup "pkill -x ksecretd 2>/dev/null; rm -f /run/user/$(id -u)/kwallet5.socket"
+spawn-sh-at-startup "pkill -x kded6 2>/dev/null; pkill -x kdeconnectd 2>/dev/null"
+spawn-at-startup "noctalia" "-d"
+
+spawn-at-startup "copyq"
+spawn-at-startup "footclient"
+spawn-at-startup "Telegram"
+spawn-at-startup "flatpak" "run" "dev.vencord.Vesktop"
+spawn-at-startup "obsidian"
+spawn-at-startup "flatpak" "run" "app.zen_browser.zen"
+spawn-at-startup "niri" "msg" "action" "focus-workspace" "1"
+spawn-sh-at-startup "python3 '${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/bitwarden-extension.py'"

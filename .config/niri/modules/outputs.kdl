@@ -1,0 +1,12 @@
+// ===== OUTPUTS =====
+// Run `niri msg outputs` to find output names.
+// output "YOUR OUTPUT NAME" {
+//     mode "1920x1080@60"
+//     scale 1
+// }
+
+// Host-specific output settings.
+output "HDMI-A-1" {
+    mode "1920x1080@60"
+    scale 1.0
+}

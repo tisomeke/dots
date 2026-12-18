@@ -1,0 +1,15 @@
+// ===== NIRI CONFIG: DMS =====
+include "./base.kdl"
+include "./modules/shell-dux.kdl"
+
+// Niri 26.04 treats include paths literally, so DMS's wildcard is not valid here.
+// Keep explicit optional includes last so generated DMS settings win conflicts.
+include optional=true "./dms/alttab.kdl"
+include optional=true "./dms/binds.kdl"
+include optional=true "./dms/colors.kdl"
+include optional=true "./dms/cursor.kdl"
+include optional=true "./dms/input.kdl"
+include optional=true "./dms/layout.kdl"
+include optional=true "./dms/outputs.kdl"
+include optional=true "./dms/windowrules.kdl"
+include optional=true "./dms/wpblur.kdl"

@@ -1,0 +1,12 @@
+set -gx XDG_CONFIG_HOME "$HOME/.config"
+set -gx XDG_CACHE_HOME "$HOME/.cache"
+set -gx XDG_DATA_HOME "$HOME/.local/share"
+set -gx XDG_STATE_HOME "$HOME/.local/state"
+
+set -gx GNUPGHOME "$XDG_DATA_HOME/gnupg"
+set -gx PI_CODING_AGENT_DIR "$XDG_CONFIG_HOME/pi/agent"
+set -gx NPM_CONFIG_INIT_MODULE "$XDG_CONFIG_HOME/npm/config/npm-init.js"
+set -gx NPM_CONFIG_CACHE "$XDG_CACHE_HOME/npm"
+set -gx NPM_CONFIG_TMP "$XDG_RUNTIME_DIR/npm"
+set -gx DOCKER_CONFIG "$XDG_CONFIG_HOME/docker"
+set -gx HISTFILE "$XDG_STATE_HOME/bash/history"

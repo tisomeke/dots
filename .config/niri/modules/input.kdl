@@ -1,0 +1,28 @@
+// ===== INPUT =====
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Input
+
+input {
+
+    // --- KEYBOARD ---
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "caps:backspace"
+        }
+        numlock
+    }
+
+    // --- TOUCHPAD ---
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+
+    // --- MOUSE ---
+    mouse {
+        accel-speed 0.0
+        accel-profile "flat"
+    }
+}

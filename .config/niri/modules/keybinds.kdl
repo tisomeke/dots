@@ -1,0 +1,140 @@
+// ===== KEYBINDS =====
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Key-Bindings
+
+binds {
+
+    // --- CONFIG ---
+    MOD+SHIFT+R                  { spawn-sh "niri msg action load-config-file"; }
+
+    // --- APPS ---
+    MOD+T                        hotkey-overlay-title="Open Terminal" { spawn "footclient"; }
+    // MOD+V                        { spawn "copyq" "toggle"; }
+    MOD+SPACE                    { switch-layout "next"; }
+    MOD+B                        hotkey-overlay-title="Open Browser" { spawn "zen-browser"; }
+    MOD+E                        { spawn "dfiles"; }
+
+    // --- AUDIO & MEDIA ---
+    XF86AudioRaiseVolume         allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "1%+"; }
+    XF86AudioLowerVolume         allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "1%-"; }
+    XF86AudioPlay                allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioNext                allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev                allow-when-locked=true { spawn "playerctl" "previous"; }
+
+    // --- BRIGHTNESS ---
+    XF86MonBrightnessUp          allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
+    XF86MonBrightnessDown        allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
+
+    // --- WINDOW FOCUS ---
+    MOD+Q                        { close-window; }
+    MOD+LEFT                     { focus-column-left; }
+    MOD+A                        { focus-column-left; }
+    MOD+RIGHT                    { focus-column-right; }
+    MOD+D                        { focus-column-right; }
+    MOD+UP                       { focus-window-up; }
+    MOD+K                        { focus-window-up; }
+    MOD+DOWN                     { focus-window-down; }
+    MOD+J                        { focus-window-down; }
+
+    MOD+HOME                     { focus-column-first; }
+    MOD+END                      { focus-column-last; }
+    MOD+SHIFT+LEFT               { focus-monitor-left; }
+    MOD+SHIFT+RIGHT              { focus-monitor-right; }
+    MOD+SHIFT+UP                 { focus-monitor-up; }
+    MOD+SHIFT+DOWN               { focus-monitor-down; }
+
+    // --- WINDOW MANAGEMENT ---
+    MOD+CTRL+SHIFT+J             cooldown-ms=150 { move-column-to-workspace-down; }
+    MOD+CTRL+SHIFT+K             cooldown-ms=150 { move-column-to-workspace-up; }
+    MOD+CTRL+LEFT                { move-column-left; }
+    MOD+CTRL+H                   { move-column-left; }
+    MOD+CTRL+RIGHT               { move-column-right; }
+    MOD+CTRL+L                   { move-column-right; }
+    MOD+CTRL+UP                  { move-window-up; }
+    MOD+CTRL+K                   { move-window-up; }
+    MOD+CTRL+DOWN                { move-window-down; }
+    MOD+CTRL+J                   { move-window-down; }
+
+    MOD+CTRL+HOME                { move-column-to-first; }
+    MOD+CTRL+END                 { move-column-to-last; }
+    MOD+SHIFT+CTRL+LEFT          { move-column-to-monitor-left; }
+    MOD+SHIFT+CTRL+RIGHT         { move-column-to-monitor-right; }
+    MOD+SHIFT+CTRL+UP            { move-column-to-monitor-up; }
+    MOD+SHIFT+CTRL+DOWN          { move-column-to-monitor-down; }
+
+    // --- WORKSPACES ---
+    MOD+1                        { focus-workspace 1; }
+    MOD+2                        { focus-workspace 2; }
+    MOD+3                        { focus-workspace 3; }
+    MOD+4                        { focus-workspace 4; }
+    MOD+5                        { focus-workspace 5; }
+    MOD+6                        { focus-workspace 6; }
+    MOD+7                        { focus-workspace 7; }
+    MOD+8                        { focus-workspace 8; }
+    MOD+9                        { focus-workspace 9; }
+    MOD+TAB                      { focus-workspace-previous; }
+    MOD+SHIFT+J                  cooldown-ms=150 { focus-workspace-down; }
+    MOD+SHIFT+K                  cooldown-ms=150 { focus-workspace-up; }
+
+    MOD+CTRL+1                   { move-column-to-workspace 1; }
+    MOD+CTRL+2                   { move-column-to-workspace 2; }
+    MOD+CTRL+3                   { move-column-to-workspace 3; }
+    MOD+CTRL+4                   { move-column-to-workspace 4; }
+    MOD+CTRL+5                   { move-column-to-workspace 5; }
+    MOD+CTRL+6                   { move-column-to-workspace 6; }
+    MOD+CTRL+7                   { move-column-to-workspace 7; }
+    MOD+CTRL+8                   { move-column-to-workspace 8; }
+    MOD+CTRL+9                   { move-column-to-workspace 9; }
+
+    // --- WORKSPACE & COLUMN SCROLL ---
+    MOD+SHIFT+WheelScrollDown    cooldown-ms=100 { focus-workspace-down; }
+    MOD+SHIFT+WheelScrollUp      cooldown-ms=100 { focus-workspace-up; }
+    MOD+Page_Down                cooldown-ms=150 { focus-workspace-down; }
+    MOD+Page_Up                  cooldown-ms=150 { focus-workspace-up; }
+    MOD+CTRL+SHIFT+WheelScrollDown cooldown-ms=100 { move-column-to-workspace-down; }
+    MOD+CTRL+SHIFT+WheelScrollUp cooldown-ms=100 { move-column-to-workspace-up; }
+
+    MOD+WheelScrollDown          { focus-column-right; }
+    MOD+WheelScrollUp            { focus-column-left; }
+    MOD+CTRL+WheelScrollDown     { move-column-right; }
+    MOD+CTRL+WheelScrollUp       { move-column-left; }
+    MOD+WheelScrollRight         { focus-column-right; }
+    MOD+WheelScrollLeft          { focus-column-left; }
+    MOD+CTRL+WheelScrollRight    { move-column-right; }
+    MOD+CTRL+WheelScrollLeft     { move-column-left; }
+
+    // --- OVERVIEW & LAYOUT MODES ---
+    MOD+O                        repeat=false { toggle-overview; }
+    MOD+GRAVE                    repeat=false { toggle-overview; }
+
+    MOD+CTRL+F                   { expand-column-to-available-width; }
+    MOD+C                        { center-column; }
+    MOD+CTRL+C                   { center-visible-columns; }
+    MOD+W                        { toggle-column-tabbed-display; }
+    MOD+R                        { switch-preset-column-width; }
+    MOD+SHIFT+T                  { toggle-window-floating; }
+    MOD+F                        { maximize-column; }
+    MOD+SHIFT+F                  { fullscreen-window; }
+
+    // --- RESIZE ---
+    MOD+MINUS                    { set-column-width "-25%"; }
+    MOD+EQUAL                    { set-column-width "+25%"; }
+    MOD+SHIFT+MINUS              { set-window-height "-25%"; }
+    MOD+SHIFT+EQUAL              { set-window-height "+25%"; }
+    MOD+CTRL+MINUS               { set-column-width "-5%"; }
+    MOD+CTRL+EQUAL               { set-column-width "+5%"; }
+    MOD+CTRL+SHIFT+MINUS         { set-window-height "-5%"; }
+    MOD+CTRL+SHIFT+EQUAL         { set-window-height "+5%"; }
+
+    // --- SCREENSHOTS ---
+    CTRL+SHIFT+1                 { spawn-sh "~/.local/bin/make-screenshot-niri.sh"; }
+    CTRL+SHIFT+2                 { spawn-sh "~/.local/bin/make-screenshot-niri.sh area"; }
+    CTRL+SHIFT+3                 { spawn-sh "~/.local/bin/make-screenshot-niri.sh window"; }
+    Print                        { spawn "flameshot" "screen"; }
+    CTRL+Print                   { spawn "flameshot" "area"; }
+    ALT+Print                    { spawn "flameshot" "gui"; }
+
+    // --- SYSTEM & ESCAPE ---
+    MOD+ESCAPE                   allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    MOD+SHIFT+E                  { quit; }
+    MOD+SHIFT+P                  { power-off-monitors; }
+}

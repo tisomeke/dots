@@ -1,0 +1,5 @@
+// ===== NIRI CONFIG: NOCTALIA LAB =====
+// Selected by the Lab session wrapper through NIRI_CONFIG.
+// Do not include config.kdl: that profile starts DMS.
+include "./base.kdl"
+include "./modules/shell-noctalia.kdl"
