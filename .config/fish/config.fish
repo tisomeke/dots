@@ -1,4 +1,7 @@
 if status is-interactive
+# add ~/.local/bin to PATH
+fish_add_path --prepend "$HOME/.local/bin"
+
 # Commands to run in interactive sessions can go here
 zoxide init fish | source
 
