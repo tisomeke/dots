@@ -8,6 +8,5 @@ spawn-sh-at-startup "python3 \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/scripts/bi
 spawn-sh-at-startup "mkdir -p \"$(xdg-user-dir DOWNLOAD)/Telegram\"" // Telegram downloads folder
 
 environment {
-QT_WAYLAND_DISABLE_WINDOWDECORATION "0"
-GTK_THEME "adw-gtk3-dark"
+QT_QPA_PLATFORMTHEME "qt6ct"
 }
