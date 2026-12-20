@@ -1,4 +1,7 @@
 if status is-interactive
+# no welcome message on startup
+set -g fish_greeting
+
 # add ~/.local/bin to PATH
 fish_add_path --prepend "$HOME/.local/bin"
 
