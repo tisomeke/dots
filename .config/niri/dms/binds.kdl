@@ -1,4 +1,5 @@
 binds {
+    Alt+Ctrl+L hotkey-overlay-title="Lock Screen" { spawn "dms" "ipc" "call" "lock" "lock"; }
     Alt+space hotkey-overlay-title="Default Launcher: Toggle" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
     CTRL+ALT+DELETE cooldown-ms=500 { spawn "dms" "ipc" "call" "powermenu" "toggle"; }
     Ctrl+space hotkey-overlay-title="Default Launcher: Toggle" { spawn "dms" "ipc" "call" "spotlight" "toggle"; }
