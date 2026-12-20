@@ -13,4 +13,3 @@ export DOCKER_CONFIG="$XDG_CONFIG_HOME/docker"
 export HISTFILE="$XDG_STATE_HOME/bash/history"
 export COPILOT_HOME="${XDG_STATE_HOME}/copilot"
 export PYTHON_HISTORY="${XDG_STATE_HOME}/python/history"
-
