@@ -180,20 +180,21 @@
         "transparency": 0,
         "weight": 0,
         "twoTone": true,
-        "showDate": false,
+        "showDate": true,
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
         "autoPosition": true,
         "colorMode": "default",
         "customColor": "#ffffff",
-        "fontFamily": ""
+        "fontFamily": "Open Sans",
+        "rounded": true
       }
     },
     {
       "id": "lock_date",
       "widgetType": "lockDate",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
@@ -214,8 +215,8 @@
         ],
         "syncPositionAcrossScreens": true,
         "style": "dots",
-        "profileVisibility": "never",
-        "passwordVisibility": "typing"
+        "profileVisibility": "always",
+        "passwordVisibility": "always"
       }
     },
     {
@@ -240,8 +241,8 @@
         ],
         "syncPositionAcrossScreens": true,
         "showMediaPlayer": true,
-        "showWeather": true,
-        "background": false
+        "showWeather": false,
+        "background": true
       }
     },
     {
@@ -271,20 +272,21 @@
         "transparency": 0,
         "weight": 0,
         "twoTone": true,
-        "showDate": false,
+        "showDate": true,
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
         "autoPosition": true,
         "colorMode": "default",
         "customColor": "#ffffff",
-        "fontFamily": ""
+        "fontFamily": "Open Sans",
+        "rounded": true
       }
     },
     {
       "id": "lock_date",
       "widgetType": "lockDate",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
@@ -305,8 +307,8 @@
         ],
         "syncPositionAcrossScreens": true,
         "style": "dots",
-        "profileVisibility": "never",
-        "passwordVisibility": "typing"
+        "profileVisibility": "always",
+        "passwordVisibility": "always"
       }
     },
     {
@@ -319,8 +321,8 @@
         ],
         "syncPositionAcrossScreens": true,
         "showMediaPlayer": true,
-        "showWeather": true,
-        "background": false
+        "showWeather": false,
+        "background": true
       }
     },
     {
@@ -347,7 +349,7 @@
       }
     }
   ],
-  "lockScreenShowWeather": true,
+  "lockScreenShowWeather": false,
   "lockScreenShowPowerActions": true,
   "customThemeFile": "/home/tiso/.config/dms/themes/arcdarkest/theme.json",
   "registryThemeVariants": {
@@ -673,5 +675,8 @@
   ],
   "powerMenuGridLayout": true,
   "powerMenuDefaultAction": "logout",
-  "blurWallpaperOnOverview": true
+  "blurWallpaperOnOverview": true,
+  "greeterPamExternallyManaged": true,
+  "greeterRememberLastUser": false,
+  "greeterRememberLastSession": false
 }
