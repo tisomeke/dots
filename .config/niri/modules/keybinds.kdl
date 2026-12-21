@@ -7,8 +7,7 @@ binds {
     MOD+SHIFT+R                  { spawn-sh "niri msg action load-config-file"; }
 
     // --- APPS ---
-    MOD+T                        hotkey-overlay-title="Open Terminal" { spawn "footclient"; }
-    // MOD+V                        { spawn "copyq" "toggle"; }
+    MOD+RETURN                    hotkey-overlay-title="Open Terminal" { spawn "footclient"; }
     MOD+SPACE                    { switch-layout "next"; }
     MOD+B                        hotkey-overlay-title="Open Browser" { spawn "zen-browser"; }
     MOD+E                        { spawn "dfiles"; }
@@ -111,7 +110,7 @@ binds {
     MOD+CTRL+C                   { center-visible-columns; }
     MOD+W                        { toggle-column-tabbed-display; }
     MOD+R                        { switch-preset-column-width; }
-    MOD+SHIFT+T                  { toggle-window-floating; }
+    MOD+T                  { toggle-window-floating; }
     MOD+F                        { maximize-column; }
     MOD+SHIFT+F                  { fullscreen-window; }
 
