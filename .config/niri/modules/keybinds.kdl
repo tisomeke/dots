@@ -7,8 +7,7 @@ binds {
     MOD+SHIFT+R                  { spawn-sh "niri msg action load-config-file"; }
 
     // --- APPS ---
-    MOD+RETURN                    hotkey-overlay-title="Open Terminal" { spawn "footclient"; }
-    MOD+SPACE                    { switch-layout "next"; }
+    MOD+RETURN                   hotkey-overlay-title="Open Terminal" { spawn "footclient"; }
     MOD+B                        hotkey-overlay-title="Open Browser" { spawn "zen-browser"; }
     MOD+E                        { spawn "dfiles"; }
 

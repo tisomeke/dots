@@ -7,8 +7,8 @@ input {
     keyboard {
         xkb {
             layout "us,ru"
-            options "caps:backspace"
-        }
+            options "caps:backspace,grp:alt_shift_toggle,grp:win_space_toggle"
+            }
         numlock
     }
 
